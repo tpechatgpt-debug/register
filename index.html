@@ -3,130 +3,205 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ลงทะเบียน | Thanaphon Engineering</title>
+<meta name="theme-color" content="#F1E6DA">
+<title>ลงทะเบียนเข้าดูงาน | Thanaphon Engineering</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --brand:#0B3D91; --brand2:#1565D8; --accent:#F5A623;
-    --ink:#0F1B2D; --muted:#5B6B82; --line:#DCE3EE; --bg:#F3F6FB; --ok:#12A150; --err:#D93025;
+    --ice:#F6EFE7; --ice-2:#EADCCB; --sky:#C9A27E; --cyan:#A8754A;
+    --teal:#5A3A24; --teal-2:#7A5236; --ink:#3A2A1F; --muted:#8C7A6B;
+    --line:#EADFD3; --field:#FBF7F2; --steam:#FFFFFF; --flame:#FF8A3D;
+    --ok:#22A06B; --err:#E0564A;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'IBM Plex Sans Thai',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
-  .hero{background:linear-gradient(135deg,var(--brand) 0%,var(--brand2) 100%);color:#fff;padding:28px 22px 76px;position:relative;overflow:hidden}
-  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
-  .hero::before{content:"";position:absolute;left:-40px;bottom:-80px;width:180px;height:180px;border-radius:50%;background:rgba(245,166,35,.18)}
-  .brand{font-size:13px;font-weight:600;letter-spacing:.06em;opacity:.85;text-transform:uppercase}
-  .hero h1{font-size:26px;line-height:1.3;margin:10px 0 6px;font-weight:700;position:relative;z-index:1}
-  .hero p{font-size:15px;opacity:.9;position:relative;z-index:1}
-  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
-  .pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;font-size:13px}
-  .wrap{max-width:480px;margin:-52px auto 0;padding:0 16px 40px;position:relative;z-index:2}
-  .card{background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(11,61,145,.12);padding:22px}
-  .perk{display:flex;gap:12px;align-items:center;background:#FFF7E8;border:1px solid #FBE3B5;border-radius:14px;padding:12px 14px;margin-bottom:18px;font-size:14px}
-  .perk b{color:#9A5B00}
-  .perk .ic{font-size:24px}
-  label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
-  label .opt{font-weight:400;color:var(--muted);font-size:12px}
-  input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;outline:none;transition:border .15s,box-shadow .15s;background:#fff}
-  input:focus{border-color:var(--brand2);box-shadow:0 0 0 4px rgba(21,101,216,.12)}
-  input.bad{border-color:var(--err)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;user-select:none;transition:all .15s;background:#fff}
-  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
-  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:18px;line-height:1.5}
-  .consent input{width:20px;height:20px;margin-top:1px;accent-color:var(--brand);flex-shrink:0}
-  .hp{position:absolute;left:-9999px}
-  button.go{width:100%;margin-top:20px;font:inherit;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));border:0;border-radius:14px;padding:15px;cursor:pointer;box-shadow:0 6px 18px rgba(21,101,216,.35);transition:transform .1s,opacity .15s}
-  button.go:active{transform:scale(.98)}
-  button.go:disabled{opacity:.6}
-  .msg{color:var(--err);font-size:13px;margin-top:10px;min-height:18px;text-align:center}
-  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
-  /* success */
-  .done{display:none;text-align:center}
-  .check{width:72px;height:72px;border-radius:50%;background:var(--ok);color:#fff;font-size:40px;display:grid;place-items:center;margin:4px auto 14px;animation:pop .4s ease}
-  @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
-  .done h2{font-size:22px}
-  .done p{color:var(--muted);font-size:14px;margin-top:4px}
-  .ticket{margin:20px 0 6px;border:2px dashed var(--line);border-radius:16px;padding:18px;background:linear-gradient(180deg,#F7FAFF,#fff)}
-  .ticket small{color:var(--muted);font-size:13px}
-  .ticket .no{font-size:52px;font-weight:700;color:var(--brand);letter-spacing:.08em;line-height:1.1}
-  .ticket .nm{font-weight:600;margin-top:4px}
-  .hint{font-size:13px;color:var(--muted);margin-top:10px}
-  .spin{display:inline-block;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:6px}
+  body{font-family:'IBM Plex Sans Thai',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.55;
+       min-height:100vh;background:linear-gradient(160deg,#F7F1EA 0%,#EFE4D7 55%,#E6D6C4 100%);display:flex;justify-content:center}
+
+  .app{width:100%;max-width:440px;min-height:100vh;position:relative;overflow:hidden;background:linear-gradient(180deg,#FBF7F2 0%,#FFFFFF 38%,#FBF7F2 100%)}
+  @media(min-width:600px){
+    body{align-items:center;padding:32px}
+    .app{min-height:auto;border-radius:36px;box-shadow:0 30px 70px rgba(90,58,36,.18),0 0 0 10px rgba(255,255,255,.6)}
+  }
+
+  /* big faint gauge watermark (like the penguin in the reference) */
+  .wm{position:absolute;right:-110px;bottom:-110px;width:320px;height:320px;opacity:.5;pointer-events:none}
+  .wm2{position:absolute;left:-70px;top:250px;width:150px;height:150px;opacity:.35;pointer-events:none}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;margin:16px;border-radius:28px;background:linear-gradient(160deg,#E3CDB4 0%,#F0E3D3 60%,#F8F1E8 100%);padding:18px 18px 0;overflow:hidden}
+  .top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+  .logo{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--teal)}
+  .logo i{width:30px;height:30px;border-radius:10px;background:var(--teal);color:#fff;font-style:normal;display:grid;place-items:center;font-size:11px;letter-spacing:.04em}
+  .tag{background:rgba(255,255,255,.75);color:var(--teal);font-size:11px;font-weight:600;padding:5px 11px;border-radius:999px}
+  .htext{position:relative;z-index:2;padding:30px 4px 26px;text-align:center}
+  .hero .sub{color:#8A6E58}
+  .deco{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+  .hero .chip{background:rgba(255,255,255,.85);border-color:transparent}
+
+  /* ---------- content ---------- */
+  .content{position:relative;z-index:1;padding:0 22px 30px}
+  h1{font-size:26px;font-weight:700;color:var(--teal);text-align:center;line-height:1.3}
+  .sub{text-align:center;color:var(--muted);font-size:14px;margin-top:6px}
+  .chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);color:var(--teal);font-size:12.5px;padding:6px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(90,58,36,.05)}
+
+  .card{margin-top:6px;background:#fff;border-radius:24px;padding:20px 18px 22px;box-shadow:0 8px 30px rgba(90,58,36,.08);border:1px solid #F3ECE4}
+  .field{margin-top:14px}
+  .field:first-child{margin-top:0}
+  .lbl{display:block;font-size:12px;color:var(--muted);margin:0 0 6px 4px}
+  .wrap{position:relative}
+  .wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+  .inp{width:100%;font:inherit;font-size:16px;color:var(--ink);padding:13px 14px 13px 44px;background:var(--field);border:1.5px solid transparent;border-radius:14px;outline:none;transition:all .15s}
+  .inp::placeholder{color:#BBA898}
+  .inp:focus{background:#fff;border-color:var(--sky);box-shadow:0 0 0 4px rgba(201,162,126,.2)}
+  .inp.bad{border-color:var(--err);background:#FFF7F6}
+
+  .consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:12px;color:var(--muted);line-height:1.5;cursor:pointer}
+  .consent input{width:18px;height:18px;accent-color:var(--teal);flex-shrink:0;margin-top:1px}
+  .hp{position:absolute;left:-9999px;opacity:0}
+
+  .btn{width:100%;margin-top:20px;font:inherit;font-size:16px;font-weight:600;color:#fff;background:var(--teal);border:0;border-radius:14px;padding:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(90,58,36,.25);transition:background .15s,transform .1s}
+  .btn:hover{background:var(--teal-2)}
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.65}
+  .msg{color:var(--err);font-size:13px;margin-top:10px;min-height:20px;text-align:center}
+  .foot{text-align:center;color:var(--muted);font-size:11.5px;margin-top:14px}
+
+  /* ---------- success ---------- */
+  .done{display:none}
+  .done h1{margin-top:2px}
+  .pass{margin-top:22px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 8px 30px rgba(90,58,36,.1);border:1px solid #F3ECE4;position:relative}
+  .pass-h{background:linear-gradient(120deg,var(--teal),var(--teal-2));color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+  .pass-h b{font-size:13px;letter-spacing:.14em}
+  .pass-h span{font-size:12px;opacity:.85}
+  .pass-b{padding:18px;display:flex;align-items:center;gap:14px}
+  .ava{width:52px;height:52px;border-radius:16px;background:var(--ice);display:grid;place-items:center;flex-shrink:0}
+  .who{flex:1;min-width:0}
+  .who small{color:var(--muted);font-size:11.5px}
+  .who .nm{font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .who .co{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .no{text-align:center;background:var(--ice);border-radius:16px;padding:8px 14px}
+  .no small{display:block;font-size:11px;color:var(--muted)}
+  .no b{font-size:30px;line-height:1.1;color:var(--teal)}
+  .tear{border-top:2px dashed var(--line);margin:0 18px;position:relative}
+  .tear::before,.tear::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:#FBF7F2}
+  .tear::before{left:-29px}.tear::after{right:-29px}
+  .pass-f{padding:12px 18px 16px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+  .pass-f i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+
+  .spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
+<div class="app">
 
-<header class="hero">
-  <div class="brand" id="cBrand"></div>
-  <h1 id="cTitle"></h1>
-  <p id="cSub"></p>
-  <div class="meta" id="cMeta"></div>
-</header>
+  <!-- watermarks -->
+  <svg class="wm" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="92" fill="#F1E6DA"/>
+    <circle cx="100" cy="100" r="64" fill="#F7F1EA"/>
+  </svg>
+  <svg class="wm2" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M28 70a18 18 0 0 1 4-35 22 22 0 0 1 40 4 16 16 0 0 1 2 31z" fill="#F2E8DD"/>
+  </svg>
 
-<main class="wrap">
-  <section class="card">
+  <!-- hero -->
+  <div class="hero">
+    <div class="top">
+      <div class="logo"><i>TPE</i><span id="cCompany"></span></div>
+      <div class="tag" id="cTag"></div>
+    </div>
+    <div class="htext">
+      <h1 id="cTitle"></h1>
+      <p class="sub" id="cSub"></p>
+      <div class="chips" id="cChips"></div>
+    </div>
+    <svg class="deco" viewBox="0 0 200 120" aria-hidden="true">
+      <circle cx="150" cy="30" r="46" fill="#fff" opacity=".35"/>
+      <circle cx="186" cy="88" r="28" fill="#fff" opacity=".3"/>
+      <circle cx="20" cy="104" r="24" fill="#fff" opacity=".28"/>
+    </svg>
+  </div>
+
+  <div class="content">
+    <!-- ===== form ===== -->
     <form id="f" novalidate>
-      <div class="perk" id="cPerk"><span class="ic">🎁</span><span id="cPerkText"></span></div>
+      <div class="card">
+        <div class="field">
+          <label class="lbl" for="name">ชื่อ - นามสกุล</label>
+          <div class="wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A27E" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+            <input class="inp" type="text" id="name" autocomplete="name" placeholder="กรอกชื่อและนามสกุล">
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="company">บริษัท / หน่วยงาน</label>
+          <div class="wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A27E" stroke-width="2" stroke-linejoin="round"><path d="M3 21V9l6 3V9l6 3V5l6 3v13z"/><path d="M3 21h18"/></svg>
+            <input class="inp" type="text" id="company" autocomplete="organization" placeholder="กรอกชื่อบริษัท">
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="phone">เบอร์โทรศัพท์</label>
+          <div class="wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A27E" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+            <input class="inp" type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="08X-XXX-XXXX" maxlength="12">
+          </div>
+        </div>
 
-      <label for="name">ชื่อ-นามสกุล</label>
-      <input type="text" id="name" autocomplete="name" placeholder="เช่น สมชาย ใจดี" required>
+        <input type="text" class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-      <label for="phone">เบอร์โทรศัพท์</label>
-      <input type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="08x-xxx-xxxx" maxlength="12" required>
+        <label class="consent">
+          <input type="checkbox" id="consent" checked>
+          <span id="cConsent"></span>
+        </label>
 
-      <label for="company">บริษัท / หน่วยงาน <span class="opt">(ไม่บังคับ)</span></label>
-      <input type="text" id="company" autocomplete="organization" placeholder="ชื่อบริษัท">
-
-      <label for="email">อีเมล <span class="opt">(ไม่บังคับ)</span></label>
-      <input type="email" id="email" autocomplete="email" placeholder="name@company.com">
-
-      <div id="interestBox">
-        <label>สนใจเรื่องไหน <span class="opt">(เลือกได้หลายข้อ)</span></label>
-        <div class="chips" id="chips"></div>
+        <button class="btn" type="submit" id="btn">ลงทะเบียน</button>
+        <div class="msg" id="msg"></div>
       </div>
-
-      <input type="text" class="hp" id="website" tabindex="-1" autocomplete="off">
-
-      <label class="consent">
-        <input type="checkbox" id="consent" checked>
-        <span id="cConsent"></span>
-      </label>
-
-      <button class="go" type="submit" id="btn">ลงทะเบียน</button>
-      <div class="msg" id="msg"></div>
+      <div class="foot" id="cFoot"></div>
     </form>
 
+    <!-- ===== success ===== -->
     <div class="done" id="done">
-      <div class="check">✓</div>
-      <h2 id="doneTitle">ลงทะเบียนสำเร็จ</h2>
-      <p id="doneSub">ขอบคุณที่ร่วมงานกับเรา</p>
-      <div class="ticket">
-        <small>หมายเลขของคุณ</small>
-        <div class="no" id="tNo">0000</div>
-        <div class="nm" id="tName"></div>
+      <h1 id="doneTitle">ลงทะเบียนเรียบร้อย</h1>
+      <p class="sub" id="doneSub">ขอบคุณที่ให้เกียรติมาเยี่ยมชมดูงาน</p>
+
+      <div class="pass">
+        <div class="pass-h"><b>VISITOR PASS</b><span id="pDate"></span></div>
+        <div class="pass-b">
+          <div class="ava">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5A3A24" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-3"/><path d="M9 3h6"/></svg>
+          </div>
+          <div class="who">
+            <small>ผู้เข้าดูงาน</small>
+            <div class="nm" id="tName"></div>
+            <div class="co" id="tCo"></div>
+          </div>
+          <div class="no"><small>ลำดับที่</small><b id="tNo">0</b></div>
+        </div>
+        <div class="tear"></div>
+        <div class="pass-f"><i></i>แสดงหน้านี้แก่เจ้าหน้าที่ต้อนรับ</div>
       </div>
-      <div class="hint">📸 แคปหน้าจอนี้ไว้ แสดงกับเจ้าหน้าที่ได้เลย</div>
+      <div class="foot" id="cFoot2"></div>
     </div>
-  </section>
-  <div class="foot" id="cFoot"></div>
-</main>
+  </div>
+</div>
 
 <script>
 /* ================== ตั้งค่าตรงนี้ ================== */
 const CONFIG = {
   SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxBHnfQv99Q9cGALchFawBZJqYsljFV7gYsvezPgcng9Gczi_yr76q7J8irM9SujTpo/exec',
-  EVENT_ID:   'event-2026',            // เปลี่ยนเมื่อเป็นงานใหม่ (ใช้จำว่าเครื่องนี้ลงทะเบียนแล้ว)
-  brand:      'Thanaphon Engineering · Champion Boiler',
-  title:      'ลงทะเบียนเข้าร่วมงาน',
-  subtitle:   'ใช้เวลาไม่ถึง 30 วินาที',
-  meta:       ['📅 วันที่จัดงาน', '📍 สถานที่จัดงาน'],
-  perk:       'ลงทะเบียนรับ <b>ของที่ระลึก</b> และสิทธิ์ลุ้นรางวัลภายในงาน',   // เว้นว่าง '' ถ้าไม่ใช้
-  interests:  ['Biomass Boiler', 'Firetube Boiler', 'LPG Boiler', 'ระบบบำบัดน้ำ', 'งานซ่อมบำรุง', 'โครงการ EPC'],  // [] ถ้าไม่ใช้
-  consent:    'ยินยอมให้ บริษัท ธนพล เอ็นจิเนียริ่ง จำกัด เก็บข้อมูลเพื่อติดต่อกลับและแจ้งข่าวสาร',
-  footer:     '© Thanaphon Engineering Co., Ltd. · Hat Yai, Songkhla'
+  EVENT_ID:   'visit-2026',      // เปลี่ยนเมื่อเป็นงานใหม่
+  company:    'Thanaphon Engineering',
+  tag:        'Champion Boiler',
+  title:      'ยินดีต้อนรับสู่การดูงาน',
+  subtitle:   'กรุณาลงทะเบียนก่อนเริ่มกิจกรรม',
+  chips:      [ { icon:'cal', text:'ระบุวันที่ดูงาน' }, { icon:'pin', text:'TPE หาดใหญ่' } ],   // [] ถ้าไม่ใช้
+  consent:    'ยินยอมให้ บริษัท ธนพล เอ็นจิเนียริ่ง จำกัด เก็บข้อมูลเพื่อบันทึกผู้เข้าดูงานและการติดต่อกลับ',
+  footer:     '© Thanaphon Engineering Co., Ltd. · Champion Boiler'
 };
 /* ================================================== */
 
@@ -136,68 +211,67 @@ const store = {
   set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
 const KEY = 'tpe-reg-' + CONFIG.EVENT_ID;
+const ICON = {
+  cal:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A8754A" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  pin:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A8754A" stroke-width="2.2"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+  time:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A8754A" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+};
 
-// render config
-$('cBrand').textContent = CONFIG.brand;
+$('cCompany').textContent = CONFIG.company;
+$('cTag').textContent = CONFIG.tag;
 $('cTitle').textContent = CONFIG.title;
 $('cSub').textContent = CONFIG.subtitle;
-CONFIG.meta.forEach(m => { const s=document.createElement('span'); s.className='pill'; s.textContent=m; $('cMeta').appendChild(s); });
-if (CONFIG.perk) $('cPerkText').innerHTML = CONFIG.perk; else $('cPerk').remove();
 $('cConsent').textContent = CONFIG.consent;
-$('cFoot').textContent = CONFIG.footer;
-if (!CONFIG.interests.length) $('interestBox').remove();
-CONFIG.interests.forEach(t => {
-  const c=document.createElement('span'); c.className='chip'; c.textContent=t;
-  c.onclick=()=>c.classList.toggle('on'); $('chips').appendChild(c);
+$('cFoot').textContent = $('cFoot2').textContent = CONFIG.footer;
+CONFIG.chips.forEach(c => {
+  const el = document.createElement('span'); el.className = 'chip';
+  el.innerHTML = ICON[c.icon] || ''; el.append(c.text); $('cChips').appendChild(el);
 });
+$('pDate').textContent = new Date().toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
 
-// phone format 08x-xxx-xxxx
 $('phone').addEventListener('input', e => {
   let v = e.target.value.replace(/\D/g,'').slice(0,10);
   if (v.length>6) v = v.slice(0,3)+'-'+v.slice(3,6)+'-'+v.slice(6);
   else if (v.length>3) v = v.slice(0,3)+'-'+v.slice(3);
   e.target.value = v;
 });
+['name','company','phone'].forEach(id => $(id).addEventListener('input', () => $(id).classList.remove('bad')));
 
 function showDone(r, again){
   $('f').style.display='none';
   $('done').style.display='block';
   $('tNo').textContent = r.no;
   $('tName').textContent = r.name || '';
-  if (again){ $('doneTitle').textContent='คุณลงทะเบียนไว้แล้ว'; $('doneSub').textContent='นี่คือหมายเลขเดิมของคุณ'; }
+  $('tCo').textContent = r.company || '';
+  if (again){ $('doneTitle').textContent='ท่านลงทะเบียนไว้แล้ว'; $('doneSub').textContent='นี่คือข้อมูลการลงทะเบียนของท่าน'; }
 }
 
-// เคยลงทะเบียนจากเครื่องนี้แล้ว → แสดงบัตรเดิม
 const prev = store.get(KEY);
 if (prev && prev.no) showDone(prev, true);
 
 $('f').addEventListener('submit', async e => {
   e.preventDefault();
   $('msg').textContent='';
-  const name=$('name'), phone=$('phone');
+  const name=$('name'), company=$('company'), phone=$('phone');
   const digits = phone.value.replace(/\D/g,'');
   name.classList.toggle('bad', !name.value.trim());
+  company.classList.toggle('bad', !company.value.trim());
   phone.classList.toggle('bad', digits.length<9);
-  if (!name.value.trim() || digits.length<9){ $('msg').textContent='กรุณากรอกชื่อและเบอร์โทรให้ครบ'; return; }
-  if (!$('consent').checked){ $('msg').textContent='กรุณากดยินยอมการเก็บข้อมูล'; return; }
+  if (!name.value.trim() || !company.value.trim() || digits.length<9){ $('msg').textContent='กรุณากรอกข้อมูลให้ครบทุกช่อง'; return; }
+  if (!$('consent').checked){ $('msg').textContent='กรุณาให้ความยินยอมในการเก็บข้อมูล'; return; }
 
-  const data = {
-    name: name.value.trim(), phone: digits,
-    company: $('company').value.trim(), email: $('email').value.trim(),
-    interest: [...document.querySelectorAll('.chip.on')].map(c=>c.textContent),
-    consent: true, website: $('website').value, ua: navigator.userAgent
-  };
+  const data = { name:name.value.trim(), company:company.value.trim(), phone:digits, website:$('website').value };
 
-  const btn=$('btn'); btn.disabled=true; btn.innerHTML='<span class="spin"></span>กำลังส่ง...';
+  const btn=$('btn'); btn.disabled=true; btn.innerHTML='<span class="spin"></span>กำลังบันทึก';
   try{
     const res = await fetch(CONFIG.SCRIPT_URL, { method:'POST', body: JSON.stringify(data) });
     const r = await res.json();
-    if (!r.ok) throw new Error(r.error || 'ส่งไม่สำเร็จ');
-    const rec = { no:r.no, name:r.name || data.name };
+    if (!r.ok) throw new Error(r.error || 'failed');
+    const rec = { no:r.no, name:r.name || data.name, company:data.company };
     store.set(KEY, rec);
     showDone(rec, !!r.duplicate);
   }catch(err){
-    $('msg').textContent = 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง';
+    $('msg').textContent = 'บันทึกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง';
     console.error(err);
   }finally{
     btn.disabled=false; btn.textContent='ลงทะเบียน';
