@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ลงทะเบียน | Thanaphon Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#0B3D91; --brand2:#1565D8; --accent:#F5A623;
+    --ink:#0F1B2D; --muted:#5B6B82; --line:#DCE3EE; --bg:#F3F6FB; --ok:#12A150; --err:#D93025;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'IBM Plex Sans Thai',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+  .hero{background:linear-gradient(135deg,var(--brand) 0%,var(--brand2) 100%);color:#fff;padding:28px 22px 76px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+  .hero::before{content:"";position:absolute;left:-40px;bottom:-80px;width:180px;height:180px;border-radius:50%;background:rgba(245,166,35,.18)}
+  .brand{font-size:13px;font-weight:600;letter-spacing:.06em;opacity:.85;text-transform:uppercase}
+  .hero h1{font-size:26px;line-height:1.3;margin:10px 0 6px;font-weight:700;position:relative;z-index:1}
+  .hero p{font-size:15px;opacity:.9;position:relative;z-index:1}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
+  .pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;font-size:13px}
+  .wrap{max-width:480px;margin:-52px auto 0;padding:0 16px 40px;position:relative;z-index:2}
+  .card{background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(11,61,145,.12);padding:22px}
+  .perk{display:flex;gap:12px;align-items:center;background:#FFF7E8;border:1px solid #FBE3B5;border-radius:14px;padding:12px 14px;margin-bottom:18px;font-size:14px}
+  .perk b{color:#9A5B00}
+  .perk .ic{font-size:24px}
+  label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+  label .opt{font-weight:400;color:var(--muted);font-size:12px}
+  input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;outline:none;transition:border .15s,box-shadow .15s;background:#fff}
+  input:focus{border-color:var(--brand2);box-shadow:0 0 0 4px rgba(21,101,216,.12)}
+  input.bad{border-color:var(--err)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;user-select:none;transition:all .15s;background:#fff}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:18px;line-height:1.5}
+  .consent input{width:20px;height:20px;margin-top:1px;accent-color:var(--brand);flex-shrink:0}
+  .hp{position:absolute;left:-9999px}
+  button.go{width:100%;margin-top:20px;font:inherit;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));border:0;border-radius:14px;padding:15px;cursor:pointer;box-shadow:0 6px 18px rgba(21,101,216,.35);transition:transform .1s,opacity .15s}
+  button.go:active{transform:scale(.98)}
+  button.go:disabled{opacity:.6}
+  .msg{color:var(--err);font-size:13px;margin-top:10px;min-height:18px;text-align:center}
+  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+  /* success */
+  .done{display:none;text-align:center}
+  .check{width:72px;height:72px;border-radius:50%;background:var(--ok);color:#fff;font-size:40px;display:grid;place-items:center;margin:4px auto 14px;animation:pop .4s ease}
+  @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+  .done h2{font-size:22px}
+  .done p{color:var(--muted);font-size:14px;margin-top:4px}
+  .ticket{margin:20px 0 6px;border:2px dashed var(--line);border-radius:16px;padding:18px;background:linear-gradient(180deg,#F7FAFF,#fff)}
+  .ticket small{color:var(--muted);font-size:13px}
+  .ticket .no{font-size:52px;font-weight:700;color:var(--brand);letter-spacing:.08em;line-height:1.1}
+  .ticket .nm{font-weight:600;margin-top:4px}
+  .hint{font-size:13px;color:var(--muted);margin-top:10px}
+  .spin{display:inline-block;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:6px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="brand" id="cBrand"></div>
+  <h1 id="cTitle"></h1>
+  <p id="cSub"></p>
+  <div class="meta" id="cMeta"></div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <form id="f" novalidate>
+      <div class="perk" id="cPerk"><span class="ic">🎁</span><span id="cPerkText"></span></div>
+
+      <label for="name">ชื่อ-นามสกุล</label>
+      <input type="text" id="name" autocomplete="name" placeholder="เช่น สมชาย ใจดี" required>
+
+      <label for="phone">เบอร์โทรศัพท์</label>
+      <input type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="08x-xxx-xxxx" maxlength="12" required>
+
+      <label for="company">บริษัท / หน่วยงาน <span class="opt">(ไม่บังคับ)</span></label>
+      <input type="text" id="company" autocomplete="organization" placeholder="ชื่อบริษัท">
+
+      <label for="email">อีเมล <span class="opt">(ไม่บังคับ)</span></label>
+      <input type="email" id="email" autocomplete="email" placeholder="name@company.com">
+
+      <div id="interestBox">
+        <label>สนใจเรื่องไหน <span class="opt">(เลือกได้หลายข้อ)</span></label>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <input type="text" class="hp" id="website" tabindex="-1" autocomplete="off">
+
+      <label class="consent">
+        <input type="checkbox" id="consent" checked>
+        <span id="cConsent"></span>
+      </label>
+
+      <button class="go" type="submit" id="btn">ลงทะเบียน</button>
+      <div class="msg" id="msg"></div>
+    </form>
+
+    <div class="done" id="done">
+      <div class="check">✓</div>
+      <h2 id="doneTitle">ลงทะเบียนสำเร็จ</h2>
+      <p id="doneSub">ขอบคุณที่ร่วมงานกับเรา</p>
+      <div class="ticket">
+        <small>หมายเลขของคุณ</small>
+        <div class="no" id="tNo">0000</div>
+        <div class="nm" id="tName"></div>
+      </div>
+      <div class="hint">📸 แคปหน้าจอนี้ไว้ แสดงกับเจ้าหน้าที่ได้เลย</div>
+    </div>
+  </section>
+  <div class="foot" id="cFoot"></div>
+</main>
+
+<script>
+/* ================== ตั้งค่าตรงนี้ ================== */
+const CONFIG = {
+  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxBHnfQv99Q9cGALchFawBZJqYsljFV7gYsvezPgcng9Gczi_yr76q7J8irM9SujTpo/exec',
+  EVENT_ID:   'event-2026',            // เปลี่ยนเมื่อเป็นงานใหม่ (ใช้จำว่าเครื่องนี้ลงทะเบียนแล้ว)
+  brand:      'Thanaphon Engineering · Champion Boiler',
+  title:      'ลงทะเบียนเข้าร่วมงาน',
+  subtitle:   'ใช้เวลาไม่ถึง 30 วินาที',
+  meta:       ['📅 วันที่จัดงาน', '📍 สถานที่จัดงาน'],
+  perk:       'ลงทะเบียนรับ <b>ของที่ระลึก</b> และสิทธิ์ลุ้นรางวัลภายในงาน',   // เว้นว่าง '' ถ้าไม่ใช้
+  interests:  ['Biomass Boiler', 'Firetube Boiler', 'LPG Boiler', 'ระบบบำบัดน้ำ', 'งานซ่อมบำรุง', 'โครงการ EPC'],  // [] ถ้าไม่ใช้
+  consent:    'ยินยอมให้ บริษัท ธนพล เอ็นจิเนียริ่ง จำกัด เก็บข้อมูลเพื่อติดต่อกลับและแจ้งข่าวสาร',
+  footer:     '© Thanaphon Engineering Co., Ltd. · Hat Yai, Songkhla'
+};
+/* ================================================== */
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const KEY = 'tpe-reg-' + CONFIG.EVENT_ID;
+
+// render config
+$('cBrand').textContent = CONFIG.brand;
+$('cTitle').textContent = CONFIG.title;
+$('cSub').textContent = CONFIG.subtitle;
+CONFIG.meta.forEach(m => { const s=document.createElement('span'); s.className='pill'; s.textContent=m; $('cMeta').appendChild(s); });
+if (CONFIG.perk) $('cPerkText').innerHTML = CONFIG.perk; else $('cPerk').remove();
+$('cConsent').textContent = CONFIG.consent;
+$('cFoot').textContent = CONFIG.footer;
+if (!CONFIG.interests.length) $('interestBox').remove();
+CONFIG.interests.forEach(t => {
+  const c=document.createElement('span'); c.className='chip'; c.textContent=t;
+  c.onclick=()=>c.classList.toggle('on'); $('chips').appendChild(c);
+});
+
+// phone format 08x-xxx-xxxx
+$('phone').addEventListener('input', e => {
+  let v = e.target.value.replace(/\D/g,'').slice(0,10);
+  if (v.length>6) v = v.slice(0,3)+'-'+v.slice(3,6)+'-'+v.slice(6);
+  else if (v.length>3) v = v.slice(0,3)+'-'+v.slice(3);
+  e.target.value = v;
+});
+
+function showDone(r, again){
+  $('f').style.display='none';
+  $('done').style.display='block';
+  $('tNo').textContent = r.no;
+  $('tName').textContent = r.name || '';
+  if (again){ $('doneTitle').textContent='คุณลงทะเบียนไว้แล้ว'; $('doneSub').textContent='นี่คือหมายเลขเดิมของคุณ'; }
+}
+
+// เคยลงทะเบียนจากเครื่องนี้แล้ว → แสดงบัตรเดิม
+const prev = store.get(KEY);
+if (prev && prev.no) showDone(prev, true);
+
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('msg').textContent='';
+  const name=$('name'), phone=$('phone');
+  const digits = phone.value.replace(/\D/g,'');
+  name.classList.toggle('bad', !name.value.trim());
+  phone.classList.toggle('bad', digits.length<9);
+  if (!name.value.trim() || digits.length<9){ $('msg').textContent='กรุณากรอกชื่อและเบอร์โทรให้ครบ'; return; }
+  if (!$('consent').checked){ $('msg').textContent='กรุณากดยินยอมการเก็บข้อมูล'; return; }
+
+  const data = {
+    name: name.value.trim(), phone: digits,
+    company: $('company').value.trim(), email: $('email').value.trim(),
+    interest: [...document.querySelectorAll('.chip.on')].map(c=>c.textContent),
+    consent: true, website: $('website').value, ua: navigator.userAgent
+  };
+
+  const btn=$('btn'); btn.disabled=true; btn.innerHTML='<span class="spin"></span>กำลังส่ง...';
+  try{
+    const res = await fetch(CONFIG.SCRIPT_URL, { method:'POST', body: JSON.stringify(data) });
+    const r = await res.json();
+    if (!r.ok) throw new Error(r.error || 'ส่งไม่สำเร็จ');
+    const rec = { no:r.no, name:r.name || data.name };
+    store.set(KEY, rec);
+    showDone(rec, !!r.duplicate);
+  }catch(err){
+    $('msg').textContent = 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง';
+    console.error(err);
+  }finally{
+    btn.disabled=false; btn.textContent='ลงทะเบียน';
+  }
+});
+</script>
+</body>
+</html>
